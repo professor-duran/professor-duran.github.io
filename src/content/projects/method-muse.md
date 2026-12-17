@@ -5,13 +5,16 @@ role: Co-Founder & COO
 dates: "2023 – Present"
 tags: [entrepreneurship, craft spirits, operations]
 order: 4
-heroImage: /images/method-muse-interior.jpg
-heroAlt: Method & Muse tasting room interior in downtown Arvada, Colorado
-thumbnail: /images/method-muse-exterior.jpg
+heroImage: /images/method-muse-tasting-room.jpg
+heroAlt: Method & Muse tasting room lounge with leather chairs, exposed brick, and street-front windows in downtown Arvada, Colorado
+thumbnail: /images/method-muse-tasting-room.jpg
 gallery:
   - src: /images/method-muse-exterior.jpg
     alt: Method & Muse Spirits tasting room storefront in downtown Arvada, Colorado
     caption: Method & Muse tasting room, downtown Arvada
+  - src: /images/method-muse-interior.jpg
+    alt: Method & Muse tasting room interior with bar seating, downtown Arvada
+    caption: Tasting room bar, downtown Arvada
   - src: /images/method-muse-lounge.png
     alt: Method & Muse tasting room lounge with seating area, downtown Arvada
     caption: Tasting room lounge, downtown Arvada

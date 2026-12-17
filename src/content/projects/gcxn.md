@@ -1,6 +1,6 @@
 ---
 title: GCxN Clean Energy Accelerator
-description: Launched and directed the Shell GameChanger Accelerator Powered by NREL, a multimillion-dollar program with $1B+ in portfolio company fundraising as of 2025.
+description: Launched and directed the Shell GameChanger™ Accelerator Powered by NREL, a multimillion-dollar program with $1B+ in portfolio company fundraising as of 2025.
 role: Founding Director
 dates: "2018 – 2020"
 tags: [NREL, clean energy, startups, accelerator, Shell]
@@ -13,8 +13,8 @@ gallery:
     alt: GCxN team and cohort wearing branded shirts at NREL
     caption: GCxN cohort and program team
   - src: /images/gcxn-signing-contract.jpg
-    alt: Signing the Shell-NREL contract that established GCxN
-    caption: Signing the founding Shell-NREL agreement
+    alt: Four people celebrating as a GCxN agreement is signed
+    caption: Kicking off a startup partnership
   - src: /images/gcxn-nrel-award.jpg
     alt: NREL Outstanding Partnership Award for GCxN
     caption: NREL Outstanding Partnership Award (2019)
@@ -22,7 +22,7 @@ gallery:
 
 ## Overview
 
-I launched the Shell GameChanger Accelerator Powered by NREL (GCxN) with my counterpart at Shell and the NREL technical team, then directed it from 2018 to 2020. I was responsible for the founding vision, strategy, annual targets, P&L, partner agreements, and mentorship of the participating companies across a multimillion-dollar portfolio. I managed the contract between Shell International and NREL, ran the down-selection that built each startup cohort, and led a team of technical, project management, and communications staff.
+I launched the Shell GameChanger™ Accelerator Powered by NREL (GCxN) with my counterpart at Shell and the NREL technical team, then directed it from 2018 to 2020. I was responsible for the founding vision, strategy, annual targets, P&L, partner agreements, and mentorship of the participating companies across a multimillion-dollar portfolio. I managed the contract between Shell International and NREL, ran the down-selection that built each startup cohort, and led a team of technical, project management, and communications staff.
 
 ## Portfolio Outcomes (as of 2025 Annual Report)
 

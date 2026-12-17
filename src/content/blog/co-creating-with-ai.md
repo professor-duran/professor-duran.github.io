@@ -86,7 +86,7 @@ If a student spends four years offloading routine calculations to AI, does their
 
 ## The ask
 
-If you teach engineering and have evolved your AI policy thoughtfully, I want to hear from you. The KERN EMxAI Working Group I am part of is collecting practitioner accounts of what is working and what is not. Email me at aduran@mines.edu with what you have learned, including what failed.
+If you teach engineering and have evolved your AI policy thoughtfully, I want to hear from you. The KERN EMxAI Working Group I am part of is collecting practitioner accounts of what is working and what is not. [Email me](/#collaborate) with what you have learned, including what failed.
 
 If you are an industry engineer using AI in real work and want to talk to a class about what it actually looks like in your day-to-day, I would love to schedule you as a guest speaker in MEGN 200, 300, 301, 417, or 455. The student-facing benefit of hearing from someone who is not an academic about how this works is significant.
 

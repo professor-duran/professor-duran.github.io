@@ -1,6 +1,6 @@
 ---
 title: Automotive Engineering Program
-description: Launched Colorado School of Mines' automotive engineering track in Fall 2022 with Prof. P. Brodsky, now serving 252 declared students and ranked second in ME by elective-track enrollment.
+description: Launched Colorado School of Mines' automotive engineering track in Fall 2022 with Prof. P. Brodsky, now serving more than 250 declared students and ranked second in ME by elective-track enrollment.
 role: Co-Founder & Co-Director
 dates: "2022 – Present"
 tags: [engineering education, curriculum design, industry partnership]
@@ -46,11 +46,11 @@ gallery:
 
 ## Overview
 
-Prof. P. Brodsky and I built the automotive engineering track at Colorado School of Mines, from its launch in Fall 2022 to 252 declared students today. I developed MEGN 417/527 Vehicle Dynamics as a core course, brought in industry partners, and set up the curriculum framework that connects classroom work to competition teams and employer-sponsored projects. With only two core faculty, the track now ranks second in Mechanical Engineering by enrollment, behind only Aerospace, at a 126:1 student-to-faculty ratio.
+Prof. P. Brodsky and I built the automotive engineering track at Colorado School of Mines, from its launch in Fall 2022 to more than 250 declared students today. I developed MEGN 417/527 Vehicle Dynamics as a core course, brought in industry partners, and set up the curriculum framework that connects classroom work to competition teams and employer-sponsored projects. With only two core faculty, the track now ranks second in Mechanical Engineering by enrollment, behind only Aerospace, at a 126:1 student-to-faculty ratio.
 
 ## Key Accomplishments
 
-- **252 declared students** in the automotive engineering track launched in Fall 2022 (17% of ME track-declared students)
+- **More than 250 declared students** in the automotive engineering track launched in Fall 2022 (17% of ME track-declared students)
 - **Developed MEGN 417/527 Vehicle Dynamics** and stabilized MEGN 391 Introduction to Automotive Design as the track's required courses, with curated electives covering vibrations, controls, EVs, fuel cells, combustion, and CFD
 - Established partnerships with OEMs, Tier 1 suppliers, and DOE national laboratories
 - Built a curriculum framework that ties coursework to competition and sponsor projects

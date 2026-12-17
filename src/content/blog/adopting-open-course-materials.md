@@ -86,7 +86,7 @@ CC BY 4.0 just requires attribution. That is the only thing I care about: that a
 
 If you adopt any of the materials, I have three small asks:
 
-1. **Tell me.** Email me at aduran@mines.edu. I want to know which materials are being used, in what courses, at what institutions. This is partly so I can improve the materials based on feedback, and partly so I can talk about adoption when external reviewers ask.
+1. **Tell me.** [Email me](/#collaborate). I want to know which materials are being used, in what courses, at what institutions. This is partly so I can improve the materials based on feedback, and partly so I can talk about adoption when external reviewers ask.
 
 2. **Cite the source.** A line in your syllabus that says "Portions of this course use materials by Adam W. Duran, Colorado School of Mines, used under CC BY 4.0" is sufficient.
 
