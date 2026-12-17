@@ -1,7 +1,7 @@
 ---
 title: Automotive Engineering Program
 description: Launched Colorado School of Mines' automotive engineering track in Fall 2022 with Prof. P. Brodsky, now serving more than 250 declared students and ranked second in ME by elective-track enrollment.
-role: Co-Founder & Co-Director
+role: Co-Founder
 dates: "2022 – Present"
 tags: [engineering education, curriculum design, industry partnership]
 order: 1
