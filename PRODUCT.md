@@ -6,15 +6,13 @@ brand
 
 ## Users
 
-Primary: academic peers and evaluators, promotion and hiring committees, department chairs, deans, and faculty at peer institutions. They arrive to assess Adam's credibility and record, often quickly and often comparing him against other candidates. The site must hold up to a skeptical, time-pressed expert reader.
+Primary: academic, industry, and government partners who want to understand Adam's work and record quickly. They are expert, skeptical, and short on time.
 
-Secondary: industry and funding partners (EcoCAR, GCxN, capstone sponsors), prospective students and advisees, and speaking/press contacts.
+Secondary: funding partners, capstone and competition sponsors, event organizers, press, and students.
 
 ## Product Purpose
 
-A personal site for Adam W. Duran (PE, PMP), engineering educator and program architect at Colorado School of Mines (adamwduran.com). It exists to establish credibility and provide proof of a substantial, verifiable track record: programs built from scratch, $10M+ in funded research, 252 students served, 30+ publications, and a decade of NREL/DOE vehicle-technology R&D.
-
-Success is an academic or institutional evaluator leaving the site taking Adam seriously, with the record doing the persuading. The site backs the promotion case and the broader professional reputation rather than chasing inbound leads.
+A personal site for Adam W. Duran (PE, PMP), engineering leader, program builder, and educator at Colorado School of Mines (adamwduran.com). It presents a verifiable track record: programs built from scratch, partnerships led, funded research, and publications. Every figure on the site should match the CV or a published report.
 
 ## Brand Personality
 

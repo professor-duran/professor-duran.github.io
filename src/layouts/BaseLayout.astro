@@ -1,4 +1,5 @@
 ---
+import { contactEmail } from '../data/site';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import ScrollEnhancements from '../components/ScrollEnhancements.astro';
@@ -30,7 +31,6 @@ const personSchema = {
   givenName: 'Adam',
   familyName: 'Duran',
   honorificSuffix: 'PE, PMP',
-  jobTitle: 'Assistant Teaching Professor',
   worksFor: {
     '@type': 'CollegeOrUniversity',
     name: 'Colorado School of Mines',
@@ -45,10 +45,17 @@ const personSchema = {
       addressCountry: 'US',
     },
   },
-  email: 'aduran@mines.edu',
+  email: contactEmail,
   url: 'https://adamwduran.com',
   image: new URL('/images/headshot.png', Astro.site).toString(),
-  description: 'Program builder and innovation leader (PE, PMP) specializing in entrepreneurial ecosystems and experiential academic programs at scale. Founding Director of the Shell GameChanger Accelerator at NREL, with over a decade of R&D and DOE-funded vehicle technology program leadership, now building the next generation of engineers at Colorado School of Mines.',
+  description: 'Engineering leader, program builder, and educator (PE, PMP). Founding Director of the Shell GameChanger Accelerator at NREL, co-founder of the Mines automotive engineering track, and Principal Investigator for the Mines DOE EcoCAR Innovation Challenge team.',
+  award: [
+    'National KEEN Rising Star (2026)',
+    'KEEN Engineering Unleashed Fellow (2026)',
+    'NREL Outstanding Partnership Award (2019)',
+    "NREL President's Award (2014)",
+  ],
+  memberOf: { '@type': 'Organization', name: 'IEEE' },
   alumniOf: {
     '@type': 'CollegeOrUniversity',
     name: 'Colorado School of Mines',
@@ -85,6 +92,8 @@ const personSchema = {
     },
   ],
   knowsAbout: [
+    'Program Leadership',
+    'Industry and Government Partnerships',
     'Engineering Education',
     'AI-Integrated Engineering Pedagogy',
     'Experiential Learning',

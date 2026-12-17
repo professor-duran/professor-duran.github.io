@@ -1,4 +1,5 @@
 ---
+import { contactEmail, mailto } from '../data/site';
 // Profile links rendered as the pill row under the tagline. Kept as data so the
 // shared styling lives in one place rather than being repeated per anchor.
 const profileLinks = [
@@ -46,14 +47,14 @@ const headshotAlt = 'Adam W. Duran';
         Program Builder &middot; Engineering Researcher &middot; Innovation Leader
       </div>
       <div class="text-gold text-xs font-medium tracking-widest mb-8">
-        PE (Colorado, #PE.0061606) &bull; PMP #3726574
+        PE (Colorado) &bull; PMP &bull; IEEE Senior Member
       </div>
       <p class="font-serif text-navy dark:text-white text-2xl md:text-[1.9rem] font-normal leading-snug mb-8 max-w-[620px]">
         Programs built from zero, research shaping technology and practice, and partnerships
         that sustain them.
       </p>
       <div class="flex gap-4 flex-wrap items-center">
-        <a href="mailto:aduran@mines.edu" class="btn-primary no-underline">aduran@mines.edu</a>
+        <a href={mailto()} class="btn-primary no-underline">{contactEmail}</a>
         {profileLinks.map(link => (
           <a href={link.href} target="_blank" rel="noopener" class={profileLinkClass}>{link.label}</a>
         ))}

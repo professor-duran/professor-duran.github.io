@@ -28,7 +28,7 @@ I launched the Shell GameChanger Accelerator Powered by NREL (GCxN) with my coun
 
 - **$1.048B** raised by cohort companies to date
 - **954** new startup hires since joining GCxN (374% growth since 2022)
-- **$140:1** leverage ratio on Shell project funding
+- **140:1** leverage ratio on Shell project funding
 - **30** companies in portfolio across fuels, solar, storage, grid, and industrial electrification
 - Average TRL progression from **4.1** to **5.9**
 - First GCxN portfolio company to launch an IPO (eXoZymes)

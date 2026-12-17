@@ -1,0 +1,84 @@
+---
+// National recognition and service. KEEN leads because it is the deepest
+// national engagement; NREL, IEEE and advisory roles follow.
+import { keenCards } from '../data/keen-cards';
+
+const keen = [
+  {
+    name: 'EM-FUEL, 2027 cohort',
+    detail: 'Competitive national program preparing engineering faculty for expanded institutional leadership.',
+  },
+  {
+    name: 'National KEEN Rising Star, 2026',
+    detail: 'One of three faculty selected nationally by the KEEN Awards Committee.',
+    href: 'https://engineeringunleashed.com/keen-rising-star-adam-duran',
+  },
+  {
+    name: 'Engineering Unleashed Fellow, 2026',
+    detail: 'One of 30 faculty selected nationally, with a funded project on AI-assisted test planning.',
+    href: 'https://www.mines.edu/news/all-news/2026/three-mines-professors-named-2026-engineering-unleashed-fellows.html',
+  },
+  {
+    name: 'KEEN Crescendo national team, 2026',
+    detail: 'Led a faculty workshop at the September 2026 Accelerating EM Deep Dive in Milwaukee.',
+  },
+  {
+    name: 'KERN Community Catalyst, Cohort 13',
+    detail: 'National group of faculty who curate content and connect educators across the network.',
+  },
+];
+
+const honors = [
+  { name: 'IEEE Senior Member', detail: 'Elevated 2026' },
+  { name: 'NREL Outstanding Partnership Award', detail: '2019, for leadership of the Shell GameChanger Accelerator' },
+  { name: "NREL President's Award", detail: '2014, for work on Fleet DNA and the Transportation Secure Data Center' },
+];
+
+const service = [
+  { name: 'Advisory Board Member', detail: 'Orbital Mining Corporation' },
+  { name: 'ZEV Workforce Development Group', detail: 'State of Colorado, 2024 to present' },
+  { name: 'Handling Editor, Technical Papers', detail: 'SAE International, 2022 to present' },
+  { name: 'Presidential Committee for Faculty Success and Retention', detail: 'Colorado School of Mines, 2024 to 2025' },
+];
+const linkClass = 'no-underline hover:underline text-navy dark:text-white decoration-gold underline-offset-4';
+---
+
+<section id="recognition" class="max-w-[1100px] mx-auto py-20 px-8">
+  <h2 class="font-serif text-3xl font-bold text-navy dark:text-white">National Leadership & Recognition</h2>
+  <hr class="w-12 h-[3px] bg-gold border-none my-4" />
+
+  <div class="grid md:grid-cols-[1.25fr_1fr] gap-x-16 gap-y-12 mt-8">
+    <div>
+      <h3 class="font-serif text-xl font-semibold text-navy dark:text-white mb-2">KEEN Engineering Unleashed</h3>
+      <p class="text-base mb-6">
+        KEEN is a national network of engineering schools supported by the Kern Family Foundation. I contribute as a workshop leader, a Community Catalyst, and the author of <a href="/teaching-cards" class="font-medium text-[#8a6020] dark:text-gold no-underline hover:underline">{keenCards.length} published activity cards</a>.
+      </p>
+      <ul class="list-none p-0 m-0 space-y-5">
+        {keen.map(k => (
+          <li>
+            <div class="font-serif text-base font-semibold text-navy dark:text-white">
+              {k.href ? <a href={k.href} target="_blank" rel="noopener" class={linkClass}>{k.name} &rarr;</a> : k.name}
+            </div>
+            <p class="text-sm leading-relaxed mt-0.5">{k.detail}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="space-y-10">
+      {[{ heading: 'Professional honors', items: honors }, { heading: 'Advisory and service', items: service }].map(group => (
+        <div>
+          <h3 class="font-serif text-xl font-semibold text-navy dark:text-white mb-4">{group.heading}</h3>
+          <ul class="list-none p-0 m-0">
+            {group.items.map(i => (
+              <li class="py-3 border-t border-mist dark:border-steel/30">
+                <div class="text-sm font-semibold text-navy dark:text-white">{i.name}</div>
+                <div class="text-sm text-steel dark:text-mist/80">{i.detail}</div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

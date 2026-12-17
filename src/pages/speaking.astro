@@ -1,4 +1,5 @@
 ---
+import { mailto } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const topics = [
@@ -47,6 +48,8 @@ const topics = [
 // Talks and workshops Adam delivered, newest first.
 const talks = [
   { date: 'September 2026', venue: 'KEEN Crescendo "Accelerating EM on Your Campus" Deep Dive, Milwaukee, Wisconsin', role: 'Faculty workshop: FDVSE and triple-bottom-line value propositions (KEEN Card 6017)' },
+  { date: 'June 2026', venue: 'Capstone Design Conference, Texas A&M University', role: 'Workshop: "Architecting & Administering a Multidisciplinary Capstone at Scale"' },
+  { date: 'March 2026', venue: 'KEEN Crescendo Program, University of the Pacific', role: 'Talk: "Entrepreneurial Mindset in Engineering Education"' },
   { date: 'Fall 2025', venue: 'Generative AI and Human Futures Summit, Colorado School of Mines', role: 'Flash talk: "Co-Creating with AI: New Frontiers in Teaching and Design"' },
   { date: '2018', venue: 'SAE World Congress', role: 'Two technical papers presented' },
   { date: '2017', venue: 'DOE Annual Merit Review', role: 'Multi-modal intra-city freight presentation' },
@@ -60,16 +63,10 @@ const programs = [
   { date: 'September 2023', venue: 'AIAA Pathfinder Conference', role: 'ME department representative' },
 ];
 
-const guestLectures = [
-  'MEGN 408: Spacecraft Subsystems (F23)',
-  'MEGN 452: Introduction to Space Exploration (F25)',
-  'HNRS 110: Leadership by Design (F24)',
-  'MEGN 391: Automotive Design (F24, F25)',
-  'EBGN 566: Technology Entrepreneurship (F24, guest judge)',
-];
 ---
 <BaseLayout title="Speaking & Workshops | Adam Duran"
-  description="Adam Duran: speaking topics and workshops on building programs from zero, lab-to-market climate tech, off-road vehicle electrification, AI in engineering education, and the entrepreneurial mindset.">
+  description="Adam Duran: speaking topics and workshops on building programs from zero, lab-to-market climate tech, off-road vehicle electrification, AI in engineering education, and the entrepreneurial mindset."
+  activePage="speaking">
 
   <div class="pt-28 pb-20 px-8">
     <div class="max-w-[900px] mx-auto">
@@ -116,19 +113,12 @@ const guestLectures = [
         ))}
       </div>
 
-      <h2 class="font-serif text-2xl font-bold text-navy dark:text-white mb-6">Guest Lectures (Mines)</h2>
-      <ul class="list-none p-0 m-0 mb-16 grid grid-cols-1 sm:grid-cols-2 gap-2">
-        {guestLectures.map(g => (
-          <li class="text-sm py-2 px-3 bg-cloud dark:bg-slate/40 rounded">{g}</li>
-        ))}
-      </ul>
-
       <div class="bg-navy text-center rounded-md p-10">
         <h2 class="font-serif text-2xl font-bold text-white mb-3">Inquire About Speaking</h2>
         <p class="text-mist text-base mb-6 max-w-[560px] mx-auto">
           For conference invitations, faculty workshops, or industry events, please include the date, audience, format (keynote, panel, workshop), and which topic interests you.
         </p>
-        <a href="mailto:aduran@mines.edu?subject=Speaking%20Inquiry%20-%20%5BEvent%20Name%5D"
+        <a href={mailto('Speaking Inquiry - [Event Name]')}
           class="inline-block bg-gold text-white font-semibold text-sm tracking-wide px-8 py-3 rounded hover:bg-gold-light transition-colors no-underline">
           Send a Speaking Inquiry
         </a>

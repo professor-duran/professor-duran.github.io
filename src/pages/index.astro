@@ -2,13 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import ImpactBand from '../components/ImpactBand.astro';
-import ImpactGrid from '../components/ImpactGrid.astro';
 import PublicationList from '../components/PublicationList.astro';
-import CourseCard from '../components/CourseCard.astro';
-import MaterialCard from '../components/MaterialCard.astro';
 import CVSection from '../components/CVSection.astro';
 import CollaborationSection from '../components/CollaborationSection.astro';
-import StudentsSection from '../components/StudentsSection.astro';
 import NewsSection from '../components/NewsSection.astro';
 import BeyondTheLab from '../components/BeyondTheLab.astro';
 import GrowthCharts from '../components/GrowthCharts.astro';
@@ -16,48 +12,14 @@ import PressStrip from '../components/PressStrip.astro';
 import RecentEssays from '../components/RecentEssays.astro';
 import LatestStrip from '../components/LatestStrip.astro';
 import PullQuote from '../components/PullQuote.astro';
-import { courses } from '../data/courses';
-
-const materials = [
-  {
-    code: 'MEGN 300',
-    title: 'Instrumentation & Automation',
-    description: 'Data acquisition, analog and digital filtering, feedback controls, and instrumentation. Signal processing and sensor integration grounded in mechanical systems.',
-    samples: [
-      { label: 'Student Guide', url: 'https://github.com/professor-duran/megn300/blob/main/MEGN300_Student_Guide.pdf' },
-      { label: 'Master Reference', url: 'https://github.com/professor-duran/megn300/blob/main/megn300_master_reference.pdf' },
-    ],
-    repoUrl: 'https://github.com/professor-duran/megn300',
-  },
-  {
-    code: 'MEGN 301',
-    title: 'Mechanical Integration & Design',
-    description: 'Mechanical-electrical integration for design. Teams translate subsystem concepts into working prototypes, pairing thermodynamics, fluids, and mechanics of materials with sensors and actuators.',
-    samples: [
-      { label: 'Student Guide', url: 'https://github.com/professor-duran/megn301/blob/main/MEGN301_Student_Guide.pdf' },
-      { label: 'Master Reference', url: 'https://github.com/professor-duran/megn301/blob/main/megn301_master_reference.pdf' },
-    ],
-    repoUrl: 'https://github.com/professor-duran/megn301',
-  },
-  {
-    code: 'EDS 491/492',
-    title: 'Senior Capstone Design',
-    description: 'Year-long industry-sponsored senior design sequence walking teams through the full design-build arc: needs analysis, concept selection, preliminary and critical design reviews, fabrication, verification testing, and final delivery.',
-    samples: [
-      { label: 'Student Guide', url: 'https://github.com/professor-duran/capstone/blob/main/EDNS491_Student_Guide.pdf' },
-      { label: 'PA Instructor Guide', url: 'https://github.com/professor-duran/capstone/blob/main/PA_Instructors_Guide.pdf' },
-      { label: 'Course Text', url: 'https://github.com/professor-duran/capstone/blob/main/edns491_course_text.pdf' },
-    ],
-    repoUrl: 'https://github.com/professor-duran/capstone',
-  },
-];
+import LeadershipRecord from '../components/LeadershipRecord.astro';
+import NationalRecognition from '../components/NationalRecognition.astro';
 
 const programProjectLinks: Record<string, string> = {
   'Automotive Engineering Program': '/projects/automotive-program',
   'DOE EcoCAR & Battery Workforce Challenge': '/projects/ecocar',
   'GCxN Clean Energy Accelerator': '/projects/gcxn',
   'Capstone Design Program': '/projects/capstone',
-  'KEEN Engineering Unleashed': '/teaching-cards',
 };
 
 const programs = [
@@ -69,26 +31,21 @@ const programs = [
   },
   {
     label: 'DOE EcoCAR & Battery Workforce Challenge',
-    role: 'Co-Lead with Prof. P. Brodsky',
+    role: 'Principal Investigator, with Co-PI Prof. P. Brodsky',
     image: '/images/bwc-year-1-awards.webp',
-    desc: "Prof. P. Brodsky and I are co-leading the EcoCAR program at Mines (Spring 2026-Present), an approximately $520K DOE Advanced Vehicle Technology Competition award over four years beginning Fall 2026. We also co-led Mines' DOE Battery Workforce Challenge team from 2023 to 2026 ($258K total program value, including DOE base grant, Chevron sponsorship, student stipends, and competition prizes): first place nationally in Year 1 (2023-24), fourth in Year 2 (2024-25), and just outside the podium in Year 3 (2025-26).",
+    desc: "I serve as PI for the EcoCAR program at Mines in partnership with Co-PI Prof. P. Brodsky, an approximately $520K DOE Advanced Vehicle Technology Competition award over four years beginning Fall 2026. We also led Mines' DOE Battery Workforce Challenge team from 2023 to 2026 ($258K total program value, including DOE base grant, Chevron sponsorship, student stipends, and competition prizes): first place nationally in Year 1 (2023-24), fourth in Year 2 (2024-25), and just outside the podium in Year 3 (2025-26).",
   },
   {
     label: 'GCxN Clean Energy Accelerator',
     role: 'Founding Director (2018-2020)',
     image: '/images/gcxn-cohort-outdoor.jpg',
-    desc: "Launched NREL's cleantech startup accelerator from the ground up in collaboration with my Shell counterpart and the NREL technical team, then directed the program from 2018 to 2020. Shaped the founding vision, strategy, and annual targets across a multimillion-dollar portfolio. Post-tenure, the portfolio continues to compound, with 2025 outcomes including $1.048B raised by cohort companies, 954 new startup hires, and a $140:1 leverage ratio on Shell project funding.",
+    desc: "Launched NREL's cleantech startup accelerator from the ground up in collaboration with my Shell counterpart and the NREL technical team, then directed the program from 2018 to 2020. Shaped the founding vision, strategy, and annual targets across a multimillion-dollar portfolio. Since my departure, the portfolio has continued to compound: the 2025 annual report lists $1.048B raised by cohort companies, 954 new startup hires, and a 140:1 leverage ratio on Shell project funding.",
   },
   {
     label: 'Capstone Design Program',
     role: 'Leadership Team (Fall 2025-Present)',
     image: '/images/capstone-hot-swap.jpg',
     desc: 'Member of the Mines Capstone Leadership Team as ME co-representative, contributing to program-level planning, delivery standards, and coordination with the Industry Partnership Board Steering Committee for annual cohorts of 700+ engineering students. Served as Client for approximately 22 projects, Project Advisor for 5 projects, and Technical Advisor for 6 projects across 30+ teams over 8 semesters (F22-S26).',
-  },
-  {
-    label: 'KEEN Engineering Unleashed',
-    role: 'National Contributor',
-    desc: 'Published 27 Engineering Unleashed activity cards covering topics from authentic assessment to engineering character to AI-enhanced engineering mindset. Named a 2026 National KEEN Rising Star, one of three faculty selected nationally. Selected as a KEEN Engineering Unleashed Fellow (Fall 2026 cohort), for KEEN EM-FUEL, the network\'s national faculty leadership program (2027 cohort), and as part of a hand-picked group of national leaders for the KEEN Crescendo Program (Spring 2026). Active contributor to the KERN Community Catalysts program.',
   },
 ];
 ---
@@ -108,22 +65,21 @@ const programs = [
     <h2 class="font-serif text-3xl font-bold text-navy dark:text-white">About</h2>
     <hr class="w-12 h-[3px] bg-gold border-none my-4" />
     <p class="max-w-[720px] text-base mb-4">
-      I am an Assistant Teaching Professor of <a href="https://mechanical.mines.edu" target="_blank" rel="noopener" class="text-gold no-underline hover:underline">Mechanical Engineering</a> at <a href="https://www.mines.edu" target="_blank" rel="noopener" class="text-gold no-underline hover:underline">Colorado School of Mines</a>. With nearly two decades of combined industry and academic leadership, I bring a perspective shaped by both large-scale R&D program management and frontline teaching.
+      I am an engineering leader, program builder, and educator at <a href="https://www.mines.edu" target="_blank" rel="noopener" class="text-gold no-underline hover:underline">Colorado School of Mines</a>, with nearly two decades of experience across national laboratories, industry, and academia. I build programs from the ground up: setting the strategy, securing the funding, and bringing industry, government, and academic partners to the table.
     </p>
     <p class="max-w-[720px] text-base mb-4">
-      Before joining Mines full-time, I spent twelve years at the <a href="https://www.nlr.gov" target="_blank" rel="noopener" class="text-gold no-underline hover:underline">National Renewable Energy Laboratory</a> (2008-2020, now the National Laboratory of the Rockies), progressing from Student Research Assistant to Senior Research Engineer to Program Manager. In that time I led technical development of the <a href="https://www.nlr.gov/transportation/fleettest-fleet-dna.html" target="_blank" rel="noopener" class="text-gold no-underline hover:underline">Fleet DNA</a> commercial vehicle database, directed the multimillion-dollar <a href="https://gcxnlr.com" target="_blank" rel="noopener" class="text-gold no-underline hover:underline">GCxN clean energy accelerator</a> in partnership with <a href="https://www.shell.com" target="_blank" rel="noopener" class="text-gold no-underline hover:underline">Shell</a>, and served as PI on multiple <a href="https://www.energy.gov" target="_blank" rel="noopener" class="text-gold no-underline hover:underline">DOE</a>-funded vehicle technology projects. I then spent two years as a Senior Engineer at Quantitative Scientific Solutions (2020-2022), leading research on automated driving systems.
+      At the <a href="https://www.nlr.gov" target="_blank" rel="noopener" class="text-gold no-underline hover:underline">National Renewable Energy Laboratory</a> (now the National Laboratory of the Rockies), I co-founded and directed the <a href="https://gcxnlr.com" target="_blank" rel="noopener" class="text-gold no-underline hover:underline">Shell GameChanger Accelerator</a>, a $6.3M cleantech program, with responsibility for strategy, P&L, and partner agreements. Its 30 portfolio companies have since raised more than $1 billion. Before that, I led technical development of <a href="https://www.nlr.gov/transportation/fleettest-fleet-dna.html" target="_blank" rel="noopener" class="text-gold no-underline hover:underline">Fleet DNA</a>, a national commercial vehicle database, and served as PI on multiple DOE-funded vehicle technology projects. I later led automated driving systems research at Quantitative Scientific Solutions.
     </p>
     <p class="max-w-[720px] text-base mb-4">
-      My work spans engineering education, experiential program design, and industry partnership, along with the scholarship that connects them. I publish on the technical problems of vehicle electrification and on the pedagogical question of how engineers are trained for that work. Most of my career has gone into building programs from the ground up: connecting curriculum to workforce needs, securing external funding, and creating the institutional infrastructure that keeps hands-on, team-based engineering education running long after launch.
+      At Mines, I co-founded the automotive engineering track, which has grown from zero to 252 declared students, and I serve as Principal Investigator for the university's DOE EcoCAR Innovation Challenge team in partnership with Co-PI Prof. P. Brodsky. I am also co-founder and COO of <a href="https://methodandmusespirits.com" target="_blank" rel="noopener" class="text-gold no-underline hover:underline">Method & Muse Spirits</a>.
+    </p>
+    <p class="max-w-[720px] text-base mb-4">
+      I am a licensed Professional Engineer (PE), a certified Project Management Professional (PMP), and an IEEE Senior Member, with three engineering degrees from Mines.
     </p>
 
     <PullQuote
       quote="I build things that did not exist before, designed to outlast the people who launched them."
     />
-
-    <p class="max-w-[720px] text-base mb-4 italic text-caption">
-      I am a three-time Mines graduate (B.S. 2009, M.S. Mechanical 2011, M.S. Engineering and Technology Management 2016), now teaching the next generation of Mines engineers in the same department where I started.
-    </p>
 
     <!-- Partners -->
     <div class="mt-8 pt-6 border-t border-mist dark:border-steel/30">
@@ -140,8 +96,10 @@ const programs = [
       </div>
     </div>
 
-    <ImpactGrid />
   </section>
+
+  <LeadershipRecord />
+  <NationalRecognition />
 
   <!-- Programs -->
   <div class="bg-cloud dark:bg-slate/20">
@@ -183,48 +141,12 @@ const programs = [
 
   <PublicationList />
 
-  <!-- Teaching -->
-  <div class="bg-cloud dark:bg-slate/20">
-    <section id="teaching" class="max-w-[1100px] mx-auto py-20 px-8">
-      <h2 class="font-serif text-3xl font-bold text-navy dark:text-white">Teaching</h2>
-      <hr class="w-12 h-[3px] bg-gold border-none my-4" />
-      <div class="grid md:grid-cols-[1fr_400px] gap-10 items-center mb-10">
-        <PullQuote
-          inline
-          quote="Engineering judgment comes from working on real systems with real constraints. Lectures alone can't teach that."
-        />
-        <figure class="rounded-md overflow-hidden border border-mist dark:border-steel/30">
-          <img src="/images/adam-lecturing.jpg" alt="Adam W. Duran presenting on high-performance computing for vehicle fuel economy" loading="lazy" class="w-full h-auto object-cover" />
-          <figcaption class="text-xs text-caption p-3 bg-white dark:bg-slate/40">HPC, meet fuel economy.</figcaption>
-        </figure>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {courses.map(course => (
-          <CourseCard code={course.code} name={course.name} description={course.description} crossList={course.crossList} developed={course.developed} />
-        ))}
-      </div>
-      <p class="text-xs text-caption mt-3">* Course developed or co-developed by instructor</p>
-
-      <!-- Course Materials -->
-      <div class="mt-14 mb-8">
-        <h3 class="font-serif text-xl font-semibold text-navy dark:text-white mb-1">Open Course Materials</h3>
-        <p class="text-sm text-caption">Sample materials from courses I've developed, freely available for adoption and adaptation. Full course packages are hosted on GitHub with automated build pipelines.</p>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {materials.map(mat => (
-          <MaterialCard {...mat} />
-        ))}
-      </div>
-    </section>
-  </div>
-
   <RecentEssays />
 
   <NewsSection />
 
   <PressStrip />
 
-  <StudentsSection />
 
   <BeyondTheLab />
 

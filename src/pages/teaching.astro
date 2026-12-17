@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ImpactGrid from '../components/ImpactGrid.astro';
+import CourseCard from '../components/CourseCard.astro';
+import MaterialCard from '../components/MaterialCard.astro';
+import StudentsSection from '../components/StudentsSection.astro';
+import PullQuote from '../components/PullQuote.astro';
+import { courses } from '../data/courses';
+
+const materials = [
+  {
+    code: 'MEGN 300',
+    title: 'Instrumentation & Automation',
+    description: 'Data acquisition, analog and digital filtering, feedback controls, and instrumentation. Signal processing and sensor integration grounded in mechanical systems.',
+    samples: [
+      { label: 'Student Guide', url: 'https://github.com/professor-duran/megn300/blob/main/MEGN300_Student_Guide.pdf' },
+      { label: 'Master Reference', url: 'https://github.com/professor-duran/megn300/blob/main/megn300_master_reference.pdf' },
+    ],
+    repoUrl: 'https://github.com/professor-duran/megn300',
+  },
+  {
+    code: 'MEGN 301',
+    title: 'Mechanical Integration & Design',
+    description: 'Mechanical-electrical integration for design. Teams translate subsystem concepts into working prototypes, pairing thermodynamics, fluids, and mechanics of materials with sensors and actuators.',
+    samples: [
+      { label: 'Student Guide', url: 'https://github.com/professor-duran/megn301/blob/main/MEGN301_Student_Guide.pdf' },
+      { label: 'Master Reference', url: 'https://github.com/professor-duran/megn301/blob/main/megn301_master_reference.pdf' },
+    ],
+    repoUrl: 'https://github.com/professor-duran/megn301',
+  },
+  {
+    code: 'EDS 491/492',
+    title: 'Senior Capstone Design',
+    description: 'Year-long industry-sponsored senior design sequence walking teams through the full design-build arc: needs analysis, concept selection, preliminary and critical design reviews, fabrication, verification testing, and final delivery.',
+    samples: [
+      { label: 'Student Guide', url: 'https://github.com/professor-duran/capstone/blob/main/EDNS491_Student_Guide.pdf' },
+      { label: 'PA Instructor Guide', url: 'https://github.com/professor-duran/capstone/blob/main/PA_Instructors_Guide.pdf' },
+      { label: 'Course Text', url: 'https://github.com/professor-duran/capstone/blob/main/edns491_course_text.pdf' },
+    ],
+    repoUrl: 'https://github.com/professor-duran/capstone',
+  },
+];
+---
+<BaseLayout title="Teaching | Adam W. Duran"
+  description="Courses, open course materials, and student opportunities with Adam W. Duran at Colorado School of Mines."
+  activePage="teaching">
+  <section class="max-w-[1100px] mx-auto pt-28 pb-20 px-8">
+      <h1 class="font-serif text-4xl font-bold text-navy dark:text-white">Teaching</h1>
+      <hr class="w-12 h-[3px] bg-gold border-none my-4" />
+      <p class="max-w-[720px] text-base mb-10">
+        Project-based courses in vehicle dynamics, aerospace systems, and mechanical integration, with open materials that other programs can adopt. See the <a href="/in-the-classroom" class="text-gold no-underline hover:underline">classroom gallery</a> for student builds.
+      </p>
+
+      <div class="grid md:grid-cols-[1fr_400px] gap-10 items-center mb-10">
+        <PullQuote
+          inline
+          quote="Engineering judgment comes from working on real systems with real constraints. Lectures alone can't teach that."
+        />
+        <figure class="rounded-md overflow-hidden border border-mist dark:border-steel/30">
+          <img src="/images/adam-lecturing.jpg" alt="Adam W. Duran presenting on high-performance computing for vehicle fuel economy" loading="lazy" class="w-full h-auto object-cover" />
+          <figcaption class="text-xs text-caption p-3 bg-white dark:bg-slate/40">HPC, meet fuel economy.</figcaption>
+        </figure>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {courses.map(course => (
+          <CourseCard code={course.code} name={course.name} description={course.description} crossList={course.crossList} developed={course.developed} />
+        ))}
+      </div>
+      <p class="text-xs text-caption mt-3">* Course developed or co-developed by instructor</p>
+
+      <!-- Course Materials -->
+      <div class="mt-14 mb-8">
+        <h3 class="font-serif text-xl font-semibold text-navy dark:text-white mb-1">Open Course Materials</h3>
+        <p class="text-sm text-caption">Sample materials from courses I've developed, freely available for adoption and adaptation. Full course packages are hosted on GitHub with automated build pipelines.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {materials.map(mat => (
+          <MaterialCard {...mat} />
+        ))}
+      </div>
+
+      <ImpactGrid />
+  </section>
+
+  <div class="bg-cloud dark:bg-slate/20">
+    <StudentsSection />
+  </div>
+</BaseLayout>

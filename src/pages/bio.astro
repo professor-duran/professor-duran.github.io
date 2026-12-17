@@ -1,0 +1,87 @@
+---
+import { contactEmail, mailto } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Executive bio. Written to be lifted by event hosts and search committees, and
+// to print on a single page (see the print rules at the bottom).
+const facts = [
+  { label: 'Programs led', value: '$6.3M Shell GameChanger Accelerator (NREL); about $520K DOE EcoCAR award; $258K Battery Workforce Challenge' },
+  { label: 'Career funding', value: '$10.5M+ as PI or proposal lead' },
+  { label: 'Publications', value: '30+ papers and technical reports, 1,000+ citations, h-index 17' },
+  { label: 'Credentials', value: 'PE (Colorado), PMP, IEEE Senior Member' },
+  { label: 'Education', value: 'M.S. Engineering and Technology Management, M.S. and B.S. Engineering (Mechanical), Colorado School of Mines' },
+];
+const shortBio = 'Adam W. Duran, PE, PMP, is an engineering leader, program builder, and educator at Colorado School of Mines. Duran co-founded and directed the Shell GameChanger Accelerator at the National Renewable Energy Laboratory, co-founded the Mines automotive engineering track, and is Principal Investigator for the university\'s DOE EcoCAR team. Duran is an IEEE Senior Member and a 2026 National KEEN Rising Star.';
+---
+<BaseLayout title="Executive Bio | Adam W. Duran, PE, PMP"
+  description="Executive bio for Adam W. Duran, PE, PMP: engineering leader, program builder, and educator. Founding Director of the Shell GameChanger Accelerator at NREL and PI for the Mines DOE EcoCAR team."
+  activePage="bio">
+  <div class="bio pt-28 pb-20 px-8">
+    <div class="max-w-[900px] mx-auto">
+      <header class="flex items-start justify-between gap-8 mb-8">
+        <div>
+          <h1 class="font-serif text-4xl font-bold text-navy dark:text-white">Adam W. Duran, PE, PMP</h1>
+          <hr class="w-12 h-[3px] bg-gold border-none my-4" />
+          <p class="text-base text-steel dark:text-mist/80">Engineering leader, program builder, and educator</p>
+          <p class="text-sm mt-2">
+            <a href={mailto()} class="text-[#8a6020] dark:text-gold no-underline hover:underline">{contactEmail}</a>
+            <span class="text-caption"> &middot; adamwduran.com</span>
+          </p>
+        </div>
+        <img src="/images/headshot.webp" alt="Adam W. Duran" width="130" height="150" class="w-[104px] h-[120px] sm:w-[130px] sm:h-[150px] object-cover rounded-md shrink-0" />
+      </header>
+
+      <div class="bio-body space-y-4 text-base max-w-[760px]">
+        <p>
+          Adam W. Duran builds programs that did not exist before and designs them to outlast the people who launched them. Over nearly two decades in national laboratories, industry, and academia, that work has included a cleantech accelerator, a university engineering track, and an award-winning consumer company.
+        </p>
+        <p>
+          At the National Renewable Energy Laboratory, Duran co-founded and directed the Shell GameChanger Accelerator (GCxN), a $6.3M partnership with Shell, with responsibility for strategy, P&L, partner agreements, and company selection. Its 30 portfolio companies had raised $1.048B as of the 2025 annual report. Duran earlier led technical development of Fleet DNA, a national commercial vehicle database, and contributed drive cycles in support of EPA's Phase 2 greenhouse gas rules for commercial vehicles.
+        </p>
+        <p>
+          At Colorado School of Mines, Duran co-founded the automotive engineering track, which has grown to 252 declared students since 2022, and serves as Principal Investigator for the university's DOE EcoCAR Innovation Challenge team with Co-PI Prof. P. Brodsky. The same partnership led the Mines team to first place nationally in the inaugural year of the DOE Battery Workforce Challenge. Duran is also co-founder and COO of Method & Muse Spirits.
+        </p>
+        <p>
+          Nationally, Duran is a 2026 KEEN Rising Star and Engineering Unleashed Fellow, a member of the EM-FUEL faculty leadership program, and an IEEE Senior Member. Earlier honors include the NREL President's Award and the NREL Outstanding Partnership Award.
+        </p>
+      </div>
+
+      <dl class="bio-facts mt-10 border-t border-mist dark:border-steel/30 m-0">
+        {facts.map(f => (
+          <div class="grid sm:grid-cols-[160px_1fr] gap-x-6 py-3 border-b border-mist dark:border-steel/30 text-sm leading-relaxed">
+            <dt class="font-semibold text-navy dark:text-white">{f.label}</dt>
+            <dd class="m-0">{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div class="print:hidden mt-14">
+        <h2 class="font-serif text-2xl font-bold text-navy dark:text-white mb-3">Short version</h2>
+        <p class="text-base max-w-[760px]">{shortBio}</p>
+        <div class="flex flex-wrap gap-4 mt-8">
+          <button type="button" data-print class="text-sm font-semibold border border-steel/40 dark:border-mist/30 text-navy dark:text-mist px-5 py-2.5 rounded cursor-pointer hover:border-gold transition-colors">Print or save as PDF</button>
+          <a href="/images/headshot.png" download class="text-sm font-semibold border border-steel/40 dark:border-mist/30 text-navy dark:text-mist px-5 py-2.5 rounded no-underline hover:border-gold transition-colors">Download headshot</a>
+          <a href="/speaking" class="text-sm font-semibold border border-steel/40 dark:border-mist/30 text-navy dark:text-mist px-5 py-2.5 rounded no-underline hover:border-gold transition-colors">Speaking topics</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+</script>
+
+<style is:global>
+  @media print {
+    @page { size: letter; margin: 0.7in; }
+    body:has(.bio) > nav, body:has(.bio) > footer { display: none !important; }
+    body:has(.bio), body:has(.bio) * { color: #1a2332 !important; background: none !important; }
+    body:has(.bio)::before { display: none !important; }
+    .bio { padding: 0 !important; }
+    .bio h1 { font-size: 22pt !important; }
+    .bio-body, .bio-body p { font-size: 10.5pt !important; line-height: 1.45 !important; max-width: none !important; }
+    .bio-facts { margin-top: 14pt !important; }
+    .bio-facts dt, .bio-facts dd { font-size: 9.5pt !important; }
+  }
+</style>

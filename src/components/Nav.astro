@@ -5,16 +5,15 @@ interface Props {
 
 const { activePage = 'home' } = Astro.props;
 
-// Cards / Projects / Speaking / Coaching are intentionally hidden from the
-// header while we tighten the IA. The pages still build and stay reachable
-// by direct URL (/teaching-cards, /projects, /speaking, /coaching) so the
-// content remains in reserve and can be re-enabled by restoring the entries.
+// Cards, Projects and Gallery are left out of the header to keep it short.
+// They are linked from the recognition, programs and teaching sections.
 const navLinks = [
   { href: '/#about', label: 'About' },
+  { href: '/#leadership', label: 'Leadership' },
   { href: '/#programs', label: 'Programs' },
   { href: '/#publications', label: 'Publications' },
-  { href: '/#teaching', label: 'Teaching' },
-  { href: '/in-the-classroom', label: 'Gallery', page: 'in-the-classroom' },
+  { href: '/speaking', label: 'Speaking', page: 'speaking' },
+  { href: '/teaching', label: 'Teaching', page: 'teaching' },
   { href: '/blog', label: 'Essays', page: 'blog' },
   { href: '/press', label: 'Press', page: 'press' },
   { href: 'https://cdn.jsdelivr.net/gh/professor-duran/academic-cv@main/cv.pdf', label: 'CV', external: true },

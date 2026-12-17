@@ -1,7 +1,7 @@
 ---
 title: DOE EcoCAR & Battery Workforce Challenge
-description: Co-leading Mines' DOE EcoCAR Innovation Challenge team with Prof. P. Brodsky, after co-leading the Battery Workforce Challenge team from 2023 to 2026.
-role: Co-Lead with Prof. P. Brodsky
+description: Principal Investigator, with Co-PI Prof. P. Brodsky, for Mines' DOE EcoCAR Innovation Challenge team, following the Battery Workforce Challenge from 2023 to 2026.
+role: Principal Investigator, with Co-PI Prof. P. Brodsky
 dates: "2023 – Present"
 tags: [DOE, battery technology, competition, workforce development, Stellantis, EcoCAR]
 order: 2
@@ -22,7 +22,7 @@ gallery:
 
 ## Overview
 
-Prof. P. Brodsky and I co-lead Mines' teams in DOE Advanced Vehicle Technology Competitions as faculty advisors. We ran the Battery Workforce Challenge team from Summer 2023 through the competition's conclusion in 2026, and Mines was selected for the EcoCAR Innovation Challenge in Spring 2026.
+Prof. P. Brodsky and I lead Mines' teams in DOE Advanced Vehicle Technology Competitions as a partnership, with me as PI and Prof. Brodsky as Co-PI. We ran the Battery Workforce Challenge team from Summer 2023 through the competition's conclusion in 2026, and Mines was selected for the EcoCAR Innovation Challenge in Spring 2026.
 
 ## Battery Workforce Challenge (2023-2026)
 

@@ -1,7 +1,7 @@
 ---
 title: Method & Muse Spirits
 description: Co-founder of an award-winning Colorado craft distillery, applying engineering discipline to artisan spirits production.
-role: Co-Founder
+role: Co-Founder & COO
 dates: "2023 – Present"
 tags: [entrepreneurship, craft spirits, operations]
 order: 4

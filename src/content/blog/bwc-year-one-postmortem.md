@@ -18,7 +18,7 @@ The Battery Workforce Challenge (BWC) is a three-year DOE/Stellantis-sponsored c
 
 Mines paired with Arapahoe Community College, which is structurally important. ACC contributed automotive technology students alongside our engineering students and shared their facilities and expertise in vehicle servicing and maintenance. The team learned to operate as a real cross-functional industrial team, not a single-school engineering club.
 
-The faculty side was Prof. Polina Brodsky and me, both serving as co-PIs. Total program value across three years was $255,100 (DOE/Stellantis base grant, Chevron sponsorship, student travel stipends, competition prizes).
+The faculty side was a partnership between Prof. Polina Brodsky and me, with me as PI from Spring 2024 and Polina as Co-PI. Total program value across three years was $258,100 (DOE/Stellantis base grant, Chevron sponsorship, student travel stipends, competition prizes).
 
 ## What worked in Year 1
 

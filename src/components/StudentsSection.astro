@@ -1,4 +1,5 @@
 ---
+import { mailto } from '../data/site';
 ---
 <section id="students" class="max-w-[1100px] mx-auto py-20 px-8">
   <h2 class="font-serif text-3xl font-bold text-navy dark:text-white">For Students</h2>
@@ -31,7 +32,7 @@
       <div class="font-serif text-lg font-semibold text-navy dark:text-white mb-2">Graduate Research</div>
       <p class="text-sm leading-relaxed mb-3">
         I serve on MS thesis and PhD committees in vehicle dynamics, engineering education, clean energy systems, and technology entrepreneurship.
-        Drawing on my experience co-founding <a href="https://methodandmusespirits.com" target="_blank" rel="noopener" class="text-gold no-underline hover:underline">Method & Muse Spirits</a> and directing the <a href="https://gcxnrel.com" target="_blank" rel="noopener" class="text-gold no-underline hover:underline">GCxN startup accelerator</a>, I also mentor students on commercialization, venture strategy, and intellectual property.
+        Drawing on my experience co-founding <a href="https://methodandmusespirits.com" target="_blank" rel="noopener" class="text-gold no-underline hover:underline">Method & Muse Spirits</a> and directing the <a href="https://gcxnlr.com" target="_blank" rel="noopener" class="text-gold no-underline hover:underline">GCxN startup accelerator</a>, I also mentor students on commercialization, venture strategy, and intellectual property.
       </p>
       <p class="text-xs text-caption">Reach out to discuss your research or entrepreneurial interests.</p>
     </div>
@@ -41,7 +42,7 @@
     <p class="text-sm text-caption mb-3">
       Reach out with your resume and a few sentences on what you'd like to work on. Most independent study and competition openings fill at the start of each semester.
     </p>
-    <a href="mailto:aduran@mines.edu?subject=Student%20Interest%20-%20[Your%20Area]"
+    <a href={mailto('Student Interest - [Your Area]')}
       class="inline-block bg-gold text-white font-semibold text-sm tracking-wide px-8 py-3 rounded hover:bg-gold-light transition-colors no-underline">
       Email Me to Get Involved
     </a>

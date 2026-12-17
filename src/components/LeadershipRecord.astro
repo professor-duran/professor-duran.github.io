@@ -1,0 +1,84 @@
+---
+// Leadership record: scope, partners and outcome for each role, newest first.
+// Every figure here should match the CV or a published report.
+const roles = [
+  {
+    title: 'Principal Investigator, DOE Advanced Vehicle Technology Competitions',
+    org: 'Colorado School of Mines, with Co-PI Prof. P. Brodsky',
+    dates: '2024 to present',
+    scope: 'Final budget authority for the EcoCAR Innovation Challenge (about $520K over four years) and, before it, the Battery Workforce Challenge ($258K total program value).',
+    partners: 'U.S. Department of Energy, Argonne National Laboratory, Stellantis, Chevron',
+    outcome: 'First place nationally in the Battery Workforce Challenge inaugural year; one of 20 universities selected for EcoCAR.',
+    href: '/projects/ecocar',
+  },
+  {
+    title: 'Co-Founder, Automotive Engineering Program',
+    org: 'Colorado School of Mines',
+    dates: '2022 to present',
+    scope: 'Program strategy, curriculum, industry partnerships, and competition teams, built with Prof. P. Brodsky.',
+    partners: 'OEMs, Tier 1 suppliers, DOE national laboratories',
+    outcome: '252 declared students from a standing start, now the second-largest elective track in Mechanical Engineering.',
+    href: '/projects/automotive-program',
+  },
+  {
+    title: 'Co-Founder and Chief Operating Officer',
+    org: 'Method & Muse Spirits',
+    dates: '2023 to present',
+    scope: 'Operations and wholesale strategy, including distribution planning and account growth across Colorado.',
+    partners: 'Mines faculty and alumni co-founders',
+    outcome: 'Award-winning craft distillery with a tasting room in downtown Arvada and a patent-pending product.',
+    href: '/projects/method-muse',
+  },
+  {
+    title: 'Founding Director, Shell GameChanger Accelerator (GCxN)',
+    org: 'National Renewable Energy Laboratory, Program Manager',
+    dates: '2018 to 2020',
+    scope: 'Strategy, P&L, partner agreements, and company selection for a $6.3M program; built and led a team of technical, project management, and communications professionals.',
+    partners: 'Shell International, NREL, incubator and university channel partners',
+    outcome: '30 portfolio companies that had raised $1.048B as of the 2025 annual report.',
+    href: '/projects/gcxn',
+  },
+  {
+    title: 'Technical Lead, Fleet DNA',
+    org: 'National Renewable Energy Laboratory, Senior Research Engineer',
+    dates: '2014 to 2018',
+    scope: 'Development and deployment of a $2M, five-year national commercial vehicle database, alongside PI roles on DOE-funded truck electrification projects.',
+    partners: 'Cummins, PACCAR, Eaton, Oak Ridge National Laboratory',
+    outcome: "Drive cycles developed in support of EPA's Phase 2 greenhouse gas rules for commercial vehicles.",
+  },
+];
+---
+
+<div class="bg-cloud dark:bg-slate/20">
+  <section id="leadership" class="max-w-[1100px] mx-auto py-20 px-8">
+    <h2 class="font-serif text-3xl font-bold text-navy dark:text-white">Leadership Record</h2>
+    <hr class="w-12 h-[3px] bg-gold border-none my-4" />
+    <p class="max-w-[720px] text-base mb-8">
+      What I was responsible for, who was at the table, and what came of it.
+    </p>
+
+    <ol class="list-none p-0 m-0 border-t border-steel/30 dark:border-steel/40">
+      {roles.map(r => (
+        <li class="grid md:grid-cols-[300px_1fr] gap-x-10 gap-y-4 py-8 border-b border-steel/30 dark:border-steel/40">
+          <div>
+            <h3 class="font-serif text-lg font-semibold text-navy dark:text-white leading-snug">{r.title}</h3>
+            <p class="text-sm text-steel dark:text-mist/80 mt-1.5">{r.org}</p>
+            <p class="text-sm text-caption mt-1">{r.dates}</p>
+          </div>
+          <div>
+            <p class="font-serif text-lg text-navy dark:text-white leading-snug mb-4">{r.outcome}</p>
+            <dl class="grid sm:grid-cols-[80px_1fr] gap-x-4 gap-y-1 sm:gap-y-2 text-sm leading-relaxed m-0">
+              <dt class="font-semibold text-steel dark:text-mist/80">Scope</dt>
+              <dd class="m-0">{r.scope}</dd>
+              <dt class="font-semibold text-steel dark:text-mist/80">Partners</dt>
+              <dd class="m-0">{r.partners}</dd>
+            </dl>
+            {r.href && (
+              <a href={r.href} aria-label={`Program details: ${r.title}`} class="inline-block text-sm font-semibold text-[#8a6020] dark:text-gold mt-4 no-underline hover:underline">Program details &rarr;</a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+</div>

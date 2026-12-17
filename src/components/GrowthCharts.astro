@@ -1,33 +1,13 @@
 ---
 // Pure SVG charts -- no JS dependencies, scales cleanly, dark mode friendly.
 
-// Chart 1: Mines Automotive Engineering Program enrollment growth
+// Mines Automotive Engineering Program enrollment growth
 const automotive = [
   { year: 'AY22', students: 0 },
   { year: 'AY23', students: 60 },
   { year: 'AY24', students: 150 },
   { year: 'AY25', students: 220 },
   { year: 'AY26', students: 252 },
-];
-
-// Chart 2: GCxN portfolio fundraising over time (cumulative, in $M)
-const gcxn = [
-  { year: 2020, raised: 80, hires: 80 },
-  { year: 2021, raised: 180, hires: 180 },
-  { year: 2022, raised: 320, hires: 254 },
-  { year: 2023, raised: 551, hires: 528 },
-  { year: 2024, raised: 780, hires: 720 },
-  { year: 2025, raised: 1048, hires: 954 },
-];
-
-// Chart 3: Career competitive funding milestones (cumulative $M)
-const funding = [
-  { year: 2014, amount: 2.0, label: 'Fleet DNA PI' },
-  { year: 2017, amount: 3.0, label: 'DOE FOA awards' },
-  { year: 2020, amount: 9.3, label: 'GCxN launch' },
-  { year: 2022, amount: 9.8, label: 'QS-2 $500K+' },
-  { year: 2024, amount: 10.05, label: 'BWC $258K' },
-  { year: 2026, amount: 10.57, label: 'EcoCAR $520K' },
 ];
 
 // SVG chart helpers (operating on viewBox 0 0 600 240)
@@ -41,29 +21,7 @@ function autoChart() {
   return { xs, ys, path, area, w, h, padL, padR, padT, padB, maxY };
 }
 
-function gcxnChart() {
-  const w = 600, h = 240, padL = 60, padR = 20, padT = 20, padB = 40;
-  const xs = gcxn.map((_, i) => padL + (i * (w - padL - padR)) / (gcxn.length - 1));
-  const maxY = 1100;
-  const ys = gcxn.map(d => h - padB - (d.raised / maxY) * (h - padT - padB));
-  const path = gcxn.map((d, i) => `${i === 0 ? 'M' : 'L'} ${xs[i]} ${ys[i]}`).join(' ');
-  const area = `${path} L ${xs[xs.length - 1]} ${h - padB} L ${xs[0]} ${h - padB} Z`;
-  return { xs, ys, path, area, w, h, padL, padR, padT, padB, maxY };
-}
-
-function fundingChart() {
-  const w = 600, h = 240, padL = 50, padR = 30, padT = 20, padB = 40;
-  const xs = funding.map((_, i) => padL + (i * (w - padL - padR)) / (funding.length - 1));
-  const maxY = 12;
-  const ys = funding.map(d => h - padB - (d.amount / maxY) * (h - padT - padB));
-  const path = funding.map((d, i) => `${i === 0 ? 'M' : 'L'} ${xs[i]} ${ys[i]}`).join(' ');
-  const area = `${path} L ${xs[xs.length - 1]} ${h - padB} L ${xs[0]} ${h - padB} Z`;
-  return { xs, ys, path, area, w, h, padL, padR, padT, padB, maxY };
-}
-
 const a = autoChart();
-const g = gcxnChart();
-const f = fundingChart();
 ---
 <style>
   .chart-grid { stroke: currentColor; stroke-opacity: 0.08; }
@@ -100,15 +58,15 @@ const f = fundingChart();
 </style>
 
 <section class="max-w-[1100px] mx-auto py-20 px-8">
-  <h2 class="font-serif text-3xl font-bold text-navy dark:text-white">Impact, Visualized</h2>
+  <h2 class="font-serif text-3xl font-bold text-navy dark:text-white">Program Growth</h2>
   <hr class="w-12 h-[3px] bg-gold border-none my-4" />
   <p class="max-w-[720px] text-base mb-12">
-    The charts below track how three of these programs have grown since launch.
+    Declared enrollment in the automotive track since launch.
   </p>
 
   <div class="space-y-12">
 
-    <!-- Chart 1: Automotive Program -->
+    <!-- Automotive Program -->
     <figure>
       <figcaption class="mb-4">
         <h3 class="font-serif text-lg font-semibold text-navy dark:text-white">Mines Automotive Engineering Program: Declared Students</h3>
@@ -134,77 +92,6 @@ const f = fundingChart();
               <circle cx={a.xs[i]} cy={a.ys[i]} r="4" class="chart-dot" style={`--i:${i}`} />
               <text x={a.xs[i]} y={a.ys[i] - 10} text-anchor="middle" class="chart-dot-label" style={`--i:${i}`}>{d.students}</text>
               <text x={a.xs[i]} y={a.h - a.padB + 18} text-anchor="middle" class="chart-axis-text">{d.year}</text>
-            </g>
-          ))}
-        </svg>
-      </div>
-    </figure>
-
-    <!-- Chart 2: GCxN -->
-    <figure>
-      <figcaption class="mb-4">
-        <h3 class="font-serif text-lg font-semibold text-navy dark:text-white">GCxN Portfolio Companies: Capital Raised ($M, cumulative)</h3>
-        <p class="text-sm text-caption">Shell GameChanger Accelerator Powered by NREL. Co-founded and directed 2018-2020; portfolio continues to compound.</p>
-      </figcaption>
-      <div class="bg-cloud dark:bg-slate/40 rounded-md p-6 border border-mist dark:border-steel/30 text-navy dark:text-white">
-        <svg viewBox={`0 0 ${g.w} ${g.h}`} preserveAspectRatio="xMidYMid meet" class="growth-chart w-full h-auto" role="img" aria-labelledby="gcxn-title gcxn-desc">
-          <title id="gcxn-title">GCxN portfolio cumulative capital raised, 2020 to 2025</title>
-          <desc id="gcxn-desc">Capital raised by GCxN portfolio companies grew from $80M in 2020 to $180M in 2021, $320M in 2022, $551M in 2023, $780M in 2024, and $1.048B in 2025.</desc>
-          {[0, 250, 500, 750, 1000].map(v => (
-            <g>
-              <line x1={g.padL} x2={g.w - g.padR} y1={g.h - g.padB - (v / g.maxY) * (g.h - g.padT - g.padB)} y2={g.h - g.padB - (v / g.maxY) * (g.h - g.padT - g.padB)} class="chart-grid" />
-              <text x={g.padL - 8} y={g.h - g.padB - (v / g.maxY) * (g.h - g.padT - g.padB) + 3} text-anchor="end" class="chart-axis-text">${v}M</text>
-            </g>
-          ))}
-          <path d={g.area} class="chart-area" />
-          <path d={g.path} class="chart-line" />
-          {gcxn.map((d, i) => (
-            <g>
-              <circle cx={g.xs[i]} cy={g.ys[i]} r="4" class="chart-dot" style={`--i:${i}`} />
-              <text x={g.xs[i]} y={g.ys[i] - 10} text-anchor="middle" class="chart-dot-label" style={`--i:${i}`}>${d.raised >= 1000 ? `${(d.raised/1000).toFixed(2)}B` : `${d.raised}M`}</text>
-              <text x={g.xs[i]} y={g.h - g.padB + 18} text-anchor="middle" class="chart-axis-text">{d.year}</text>
-            </g>
-          ))}
-        </svg>
-        <p class="text-xs text-caption mt-3 italic">Source: GCxN Year in Review 2025 Annual Report. 30 portfolio companies; $140:1 leverage ratio on Shell project funding.</p>
-      </div>
-    </figure>
-
-    <!-- Chart 3: Career Funding -->
-    <figure>
-      <figcaption class="mb-4">
-        <h3 class="font-serif text-lg font-semibold text-navy dark:text-white">Career Competitive Funding ($M, cumulative as PI / Proposal Lead)</h3>
-        <p class="text-sm text-caption">Spans NREL Fleet DNA, GCxN, QS-2 portfolio, BWC, and EcoCAR Innovation Challenge. NREL era closes in 2020; Mines era opens in 2022.</p>
-      </figcaption>
-      <div class="bg-cloud dark:bg-slate/40 rounded-md p-6 border border-mist dark:border-steel/30 text-navy dark:text-white">
-        <svg viewBox={`0 0 ${f.w} ${f.h}`} preserveAspectRatio="xMidYMid meet" class="growth-chart w-full h-auto" role="img" aria-labelledby="fund-title fund-desc">
-          <title id="fund-title">Cumulative competitive funding as PI or Proposal Lead, 2014 to 2026</title>
-          <desc id="fund-desc">Cumulative funding reached $9.3M by the end of the NREL era in 2020, then added approximately $1.3M more during the Mines era (2022 to 2026) for a total of $10.57M.</desc>
-          {/* NREL -> Mines transition marker (midpoint between 2020 and 2022 points) */}
-          {(() => {
-            const i2020 = funding.findIndex(d => d.year === 2020);
-            const i2022 = funding.findIndex(d => d.year === 2022);
-            const xMid = (f.xs[i2020] + f.xs[i2022]) / 2;
-            return (
-              <g>
-                <line x1={xMid} x2={xMid} y1={f.padT + 14} y2={f.h - f.padB} stroke="currentColor" stroke-opacity="0.28" stroke-dasharray="3 3" />
-                <text x={xMid} y={f.padT + 10} text-anchor="middle" class="chart-axis-text" style="font-weight: 600;">NREL &rarr; Mines</text>
-              </g>
-            );
-          })()}
-          {[0, 2.5, 5, 7.5, 10].map(v => (
-            <g>
-              <line x1={f.padL} x2={f.w - f.padR} y1={f.h - f.padB - (v / f.maxY) * (f.h - f.padT - f.padB)} y2={f.h - f.padB - (v / f.maxY) * (f.h - f.padT - f.padB)} class="chart-grid" />
-              <text x={f.padL - 8} y={f.h - f.padB - (v / f.maxY) * (f.h - f.padT - f.padB) + 3} text-anchor="end" class="chart-axis-text">${v}M</text>
-            </g>
-          ))}
-          <path d={f.area} class="chart-area" />
-          <path d={f.path} class="chart-line" />
-          {funding.map((d, i) => (
-            <g>
-              <circle cx={f.xs[i]} cy={f.ys[i]} r="4" class="chart-dot" style={`--i:${i}`} />
-              <text x={f.xs[i]} y={f.ys[i] - 10} text-anchor="middle" class="chart-dot-label" style={`--i:${i}`}>${d.amount.toFixed(1)}M</text>
-              <text x={f.xs[i]} y={f.h - f.padB + 18} text-anchor="middle" class="chart-axis-text">{d.year}</text>
             </g>
           ))}
         </svg>

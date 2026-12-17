@@ -1,10 +1,18 @@
 ---
 import { getCollection } from 'astro:content';
 
-const posts = (await getCollection('blog'))
-  .filter(p => !p.data.draft)
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 3);
+// Hand-picked for the homepage, in display order. /blog lists everything by date.
+const featured = [
+  'gcxn-billion-dollar-portfolio',
+  'early-stage-capital-lab-to-market',
+  'building-mines-automotive-track',
+];
+const all = await getCollection('blog');
+const posts = featured.map(id => {
+  const post = all.find(p => p.id === id && !p.data.draft);
+  if (!post) throw new Error(`RecentEssays: featured essay "${id}" not found`);
+  return post;
+});
 
 function fmt(d: Date) {
   return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
@@ -13,7 +21,7 @@ function fmt(d: Date) {
 {posts.length > 0 && (
   <section id="essays" class="max-w-[1100px] mx-auto py-20 px-8">
     <div class="flex justify-between items-baseline flex-wrap gap-4 mb-8">
-      <h2 class="font-serif text-3xl font-bold text-navy dark:text-white">Recent Essays</h2>
+      <h2 class="font-serif text-3xl font-bold text-navy dark:text-white">Featured Essays</h2>
       <a href="/blog" class="text-sm text-gold font-semibold no-underline hover:underline">All essays &rarr;</a>
     </div>
     <hr class="w-12 h-[3px] bg-gold border-none mb-8" />

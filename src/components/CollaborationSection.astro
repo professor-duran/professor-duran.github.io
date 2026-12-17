@@ -1,4 +1,5 @@
 ---
+import { mailto } from '../data/site';
 ---
 <section id="collaborate" class="bg-cloud dark:bg-slate/20">
   <div class="max-w-[1100px] mx-auto py-20 px-8">
@@ -33,7 +34,7 @@
 
     <div class="text-center">
       <p class="text-sm text-caption mb-4">If you're working at any of these intersections, I'd like to hear from you.</p>
-      <a href="mailto:aduran@mines.edu?subject=Collaboration%20Inquiry"
+      <a href={mailto('Collaboration Inquiry')}
         class="inline-block bg-gold text-white font-semibold text-sm tracking-wide px-8 py-3 rounded hover:bg-gold-light transition-colors no-underline">
         Start a Conversation
       </a>

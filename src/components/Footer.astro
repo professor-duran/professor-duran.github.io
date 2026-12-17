@@ -1,4 +1,5 @@
 ---
+import { contactEmail, mailto } from '../data/site';
 const year = new Date().getFullYear();
 ---
 <footer class="bg-slate dark:bg-navy py-12 px-8 border-t border-steel/20">
@@ -8,7 +9,7 @@ const year = new Date().getFullYear();
       <div>
         <div class="font-serif text-white text-sm font-semibold mb-3">Contact</div>
         <div class="space-y-1.5 text-sm text-mist">
-          <p><a href="mailto:aduran@mines.edu" class="text-gold no-underline hover:underline">aduran@mines.edu</a></p>
+          <p><a href={mailto()} class="text-gold no-underline hover:underline">{contactEmail}</a></p>
           <p><a href="https://mechanical.mines.edu" target="_blank" rel="noopener" class="text-mist no-underline hover:text-gold">Department of Mechanical Engineering</a></p>
           <p><a href="https://www.mines.edu" target="_blank" rel="noopener" class="text-gold no-underline hover:underline">Colorado School of Mines</a></p>
           <p>1500 Illinois Street, Golden, CO 80401</p>
@@ -24,6 +25,7 @@ const year = new Date().getFullYear();
           <p><a href="https://github.com/professor-duran" target="_blank" rel="noopener" class="text-gold no-underline hover:underline">GitHub</a></p>
           <p><a href="https://www.researchgate.net/profile/Adam-Duran-2" target="_blank" rel="noopener" class="text-gold no-underline hover:underline">ResearchGate</a></p>
           <p><a href="https://orcid.org/0000-0002-7776-3896" target="_blank" rel="noopener" class="text-gold no-underline hover:underline">ORCID</a></p>
+          <p><a href="/bio" class="text-gold no-underline hover:underline">Executive bio</a></p>
           <p><a href="/now" class="text-gold no-underline hover:underline">What I'm working on now</a></p>
         </div>
       </div>

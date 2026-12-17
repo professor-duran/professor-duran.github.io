@@ -1,4 +1,5 @@
 ---
+import { mailto } from '../../data/site';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
 
@@ -63,7 +64,7 @@ function fmt(d: Date) {
       <div class="bg-cloud dark:bg-slate/40 rounded-md p-8 text-center">
         <h3 class="font-serif text-lg font-semibold text-navy dark:text-white mb-3">Discuss this essay</h3>
         <p class="text-sm text-body mb-4">If this resonated, contradicted your experience, or you want to talk about something related, email me directly. I read everything.</p>
-        <a href="mailto:aduran@mines.edu?subject=Re%3A%20Essay%20-%20[Your%20topic]"
+        <a href={mailto('Re: Essay - [Your topic]')}
           class="inline-block bg-gold text-white font-semibold text-sm tracking-wide px-6 py-2.5 rounded hover:bg-gold-light transition-colors no-underline">
           Email Me
         </a>

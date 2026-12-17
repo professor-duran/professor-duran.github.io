@@ -1,14 +1,15 @@
 ---
+import { mailto } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 // Simple Now page (see nownownow.com). Short-form, high-signal, low-maintenance.
 // Update this file in place whenever priorities shift; no dates needed in the body.
-const lastUpdated = 'October 2026';
+const lastUpdated = 'December 2026';
 
 const current = [
   {
     heading: 'EcoCAR Innovation Challenge',
-    body: 'Stood up as Co-PI with Prof. P. Brodsky on the $520K, four-year DOE Advanced Vehicle Technology Competition award; assembling the Mines team for the Fall 2026 kickoff.',
+    body: 'Serving as PI, with Co-PI Prof. P. Brodsky, on the four-year, $520K DOE Advanced Vehicle Technology Competition award that began in Fall 2026.',
   },
   {
     heading: 'Battery Workforce Challenge',
@@ -16,11 +17,11 @@ const current = [
   },
   {
     heading: 'Teaching',
-    body: 'The Summer 2026 MEGN 301 offering is complete, the first run after a mid-course feedback cycle drove a rebuild of the sprint structure. Overall course scores recovered; grading-criteria clarity did not, so explicit release-time rubrics and TA norming are the Spring 2027 targets.',
+    body: 'Preparing the Spring 2027 offering of MEGN 301 Mechanical Integration and Design, building on the rebuilt sprint structure with shared rubrics across the teaching team.',
   },
   {
     heading: 'KEEN',
-    body: 'Named a 2026 National KEEN Rising Star, one of three selected nationally. Beginning the Fall 2026 Engineering Unleashed Fellowship cohort, with EM-FUEL, the network\'s faculty leadership program, convening its 2027 cohort in December. Continuing work with the Spring 2026 Crescendo cohort alongside both.',
+    body: 'Named a 2026 National KEEN Rising Star, one of three selected nationally. Working through the Fall 2026 Engineering Unleashed Fellowship and the 2027 cohort of EM-FUEL, the network\'s faculty leadership program, alongside the Crescendo national team.',
   },
   {
     heading: 'Writing',
@@ -56,7 +57,7 @@ const current = [
 
       <p class="text-sm text-caption italic">
         If any of this overlaps with what you're working on,
-        <a href="mailto:aduran@mines.edu" class="text-gold no-underline hover:underline">get in touch</a>.
+        <a href={mailto()} class="text-gold no-underline hover:underline">get in touch</a>.
       </p>
     </div>
   </div>
